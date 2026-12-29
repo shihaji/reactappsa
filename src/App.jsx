@@ -25,7 +25,7 @@ function App() {
         <Route path="delete" element={<Delete/>}/>
         <Route path="empList" element={<EmployeeList/>}/>
         <Route path="update" element={<Update/>}/>
-
+        <Route path="delete/:id" element={<Delete/>} />
         </Route>
         <Route path="*" element={<Navigate to="/"/>}/>
       </Routes>

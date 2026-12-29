@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom"
 import { employeeList } from "./utils/employeeUtil"
 
 export const EmployeeList=()=>{
@@ -17,9 +18,10 @@ export const EmployeeList=()=>{
                     <td>{e.id}</td>
                     <td>{e.name}</td>
                     <td>{e.salary}</td>
+                    <td><Link to={`/home/delete/${e.id}`}>Delete</Link></td>
                 </tr>
             ))}
-
+ 
         </table>
         </>
     )
