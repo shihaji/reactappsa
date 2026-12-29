@@ -8,6 +8,7 @@ export const Login=(props)=>{
 
     const [name,setName]=useState("");
     const [password,setPassword]=useState("")
+    const [message,setMessage]=useState("")
 
     const authenticate=()=>{
         
@@ -15,7 +16,7 @@ export const Login=(props)=>{
             nam(name);
             flag(false);
         }else{
-            alert("fail")
+            setMessage("Invalid name or password")
         }
 
     }
@@ -23,7 +24,7 @@ export const Login=(props)=>{
     return (
         <>
         <h5 className="fg-primary">Login Page!!!</h5>
-        
+        <h6 className="fg-danger">{message}</h6>
         Name:
         <input type="text" onChange={e=>setName(e.target.value)} className="form-control"></input>
         Password:
