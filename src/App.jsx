@@ -2,7 +2,7 @@ import { Login } from './Login'
 import { Header } from './Header'
 import { Home } from './Home'
 import { useState } from 'react'
-import { BrowserRouter as Router,Routes,Route } from 'react-router-dom'
+import { BrowserRouter as Router,Routes,Route, Navigate } from 'react-router-dom'
 import { Register } from './Register'
 import { Search } from './Search'
 import { Delete } from './Delete'
@@ -27,6 +27,7 @@ function App() {
         <Route path="update" element={<Update/>}/>
 
         </Route>
+        <Route path="*" element={<Navigate to="/"/>}/>
       </Routes>
     </Router>
 
