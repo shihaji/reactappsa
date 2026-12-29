@@ -6,12 +6,12 @@ import { useState } from 'react'
 function App() {
 
   const [flag,setFlag]=useState(true)
-
+  const [name,setName]=useState("")
   return (
     <>
     <Header/>
 
-    {flag?<Login fl={setFlag}/>:<Home/>}
+    {flag?<Login fl={setFlag} na={setName}/>:<Home na={name}/>}
    
     </>
   )
