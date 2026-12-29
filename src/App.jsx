@@ -11,7 +11,7 @@ function App() {
     <>
     <Header/>
 
-    {flag?<Login fl={setFlag} na={setName}/>:<Home na={name}/>}
+    {flag?<Login flag={setFlag} na={setName}/>:<Home na={name}/>}
    
     </>
   )

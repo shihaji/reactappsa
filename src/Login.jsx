@@ -1,10 +1,8 @@
 
 import { useState } from "react"
 
-export const Login=(props)=>{
+export const Login=({flag,na})=>{
 
-    const flag=props.fl;
-    const nam=props.na;
 
     const [name,setName]=useState("");
     const [password,setPassword]=useState("")
@@ -13,7 +11,7 @@ export const Login=(props)=>{
     const authenticate=()=>{
         
         if(name=="abc" && password=="1234"){
-            nam(name);
+            na(name);
             flag(false);
         }else{
             setMessage("Invalid name or password")
