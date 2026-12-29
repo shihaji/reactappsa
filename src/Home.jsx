@@ -1,10 +1,9 @@
 
-export const Home=({na})=>{
+export const Home=()=>{
 
     return(
         <>
          <h4 className="fg-primary">Home Page</h4>
-         <h5 className="fg-primary">Welcome: {na}</h5>
         </>
     )
 }

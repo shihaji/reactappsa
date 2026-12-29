@@ -2,6 +2,7 @@ import { Login } from './Login'
 import { Header } from './Header'
 import { Home } from './Home'
 import { useState } from 'react'
+import { BrowserRouter as Router,Routes,Route } from 'react-router-dom'
 
 function App() {
 
@@ -10,8 +11,14 @@ function App() {
   return (
     <>
     <Header/>
+    <Router>
+      <Routes>
+        <Route path="" element={<Login/>}/>
+        <Route path="home" element={<Home/>}/>
+      </Routes>
+    </Router>
 
-    {flag?<Login flag={setFlag} na={setName}/>:<Home na={name}/>}
+    
    
     </>
   )

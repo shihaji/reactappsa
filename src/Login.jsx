@@ -2,7 +2,7 @@
 import { useState } from "react"
 import { userList } from "./utils/userUtil";
 
-export const Login=({flag,na})=>{
+export const Login=()=>{
 
 
     const [name,setName]=useState("");
@@ -14,8 +14,7 @@ export const Login=({flag,na})=>{
         let us=userList.find(u=>u.name==name && u.password==password)
 
         if(us){
-            na(name);
-            flag(false);
+            
         }else{
             setMessage("Invalid name or password")
         }
