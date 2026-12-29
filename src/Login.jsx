@@ -15,6 +15,7 @@ export const Login=()=>{
         let us=userList.find(u=>u.name==name && u.password==password)
 
         if(us){
+            localStorage.setItem("flag","true")
            navigate("home") 
         }else{
             setMessage("Invalid name or password")

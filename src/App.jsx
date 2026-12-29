@@ -8,6 +8,8 @@ import { Search } from './Search'
 import { Delete } from './Delete'
 import { EmployeeList } from './EmployeeList'
 import { Update } from './Update'
+import { ProtectedRoute } from './ProtectedRoute'
+import { Logout } from './Logout'
 
 function App() {
 
@@ -19,6 +21,7 @@ function App() {
     <Router>
       <Routes>
         <Route path="" element={<Login/>}/>
+        <Route element={<ProtectedRoute/>}>
         <Route path="home" element={<Home/>}>
          <Route path="register" element={<Register/>}/>
          <Route path="search" element={<Search/>}/>
@@ -26,6 +29,8 @@ function App() {
          <Route path="empList" element={<EmployeeList/>}/>
          <Route path="update" element={<Update/>}/>
          <Route path="delete/:id" element={<Delete/>} />
+         <Route path="logout" element={<Logout/>}/>
+        </Route>
         </Route>
         <Route path="*" element={<Navigate to="/"/>}/>
       </Routes>
