@@ -1,20 +1,21 @@
 
 import { useState } from "react"
 import { userList } from "./utils/userUtil";
-
+import { useNavigate } from "react-router-dom";
 export const Login=()=>{
 
 
     const [name,setName]=useState("");
-    const [password,setPassword]=useState("")
-    const [message,setMessage]=useState("")
+    const [password,setPassword]=useState("");
+    const [message,setMessage]=useState("");
+    const navigate=useNavigate();
 
     const authenticate=()=>{
 
         let us=userList.find(u=>u.name==name && u.password==password)
 
         if(us){
-            
+           navigate("home") 
         }else{
             setMessage("Invalid name or password")
         }
