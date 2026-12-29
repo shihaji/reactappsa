@@ -9,20 +9,34 @@ export const Register=()=>{
     const{register,handleSubmit,formState:{errors,isValid}}=useForm({mode:"onChange"})
 
     const[message,setMessage]=useState("")
+    const[erMsg,setErMsg]=useState("") 
 
 
     const regEmployee=(data)=>{
         
         const {id,name,salary}=data;
         let e=new Employee(id,name,salary);
+
+        let kk=employeeList.find(e=>e.id==id);
+      
+        if(kk){
+            setErMsg("Id already exists!!") 
+        }else{
+        
         employeeList.push(e);
         setMessage("Employee Registered...")
+        }
+
+
+        
     }
 
     return(
         <>
         <h5 className="fg-primary">Register Page</h5>
          
+         <h6 className="fg-danger">{erMsg}</h6>
+
         <form onSubmit={handleSubmit(regEmployee)}>
          <label htmlFor="id">ID</label>
          <input type="number" {...register("id",{
