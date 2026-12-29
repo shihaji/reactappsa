@@ -1,5 +1,6 @@
 
 import { useState } from "react"
+import { userList } from "./utils/userUtil";
 
 export const Login=({flag,na})=>{
 
@@ -9,8 +10,10 @@ export const Login=({flag,na})=>{
     const [message,setMessage]=useState("")
 
     const authenticate=()=>{
-        
-        if(name=="abc" && password=="1234"){
+
+        let us=userList.find(u=>u.name==name && u.password==password)
+
+        if(us){
             na(name);
             flag(false);
         }else{
