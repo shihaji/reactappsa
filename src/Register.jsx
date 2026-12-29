@@ -1,15 +1,23 @@
 
 import { useState } from "react"
+import { Employee } from "./model/employee";
+import { employeeList } from "./utils/employeeUtil";
 
 export const Register=()=>{
 
     const[id,setId]=useState("");
     const[name,setName]=useState("")
     const[salary,setSalary]=useState("")
+    const[message,setMessage]=useState("")
 
     const registerEmp=()=>{
 
         console.log(id,name,salary);
+
+        let e=new Employee(id,name,salary);
+
+        employeeList.push(e);
+        setMessage("Employee Registered!!!")
 
     }
 
@@ -24,6 +32,7 @@ export const Register=()=>{
         <input type="text" id="salary" onChange={e=>setSalary(e.target.value)} className="form-control"></input>
         <button onClick={()=>registerEmp()} className="btn-outline theme-primary">Register</button>
         
+        <p className="fg-success">{message}</p>
     
 
         </>
