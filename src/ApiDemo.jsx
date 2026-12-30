@@ -44,6 +44,33 @@ export const ApiDemo=()=>{
 
     }
 
+    const putMethod= async ()=>{
+  
+    try{
+
+        let response=await axios.put(`https://jsonplaceholder.typicode.com/posts/${id}`,
+    {
+    id: id,
+    title: title,
+    body: body,
+    userId: userId,
+    },
+    {
+      headers: {
+    'Content-type': 'application/json; charset=UTF-8',
+    },  
+    }
+      )
+
+       console.log(response.data)
+
+       }catch(error){
+         console.error(error)
+       }
+
+
+    }
+
     return(
         <>
         <h4 className="fg-primary">Http Methods</h4>
@@ -64,8 +91,22 @@ export const ApiDemo=()=>{
         <input type="text" id="body" className="form-control" onChange={e=>setBody(e.target.value)}/>
         <label htmlFor="userId">UserId</label>
         <input type="text" id="userId" className="form-control" onChange={e=>setUserId(e.target.value)}/>
+        
         <buttton onClick={()=>postMethod()} className="btn-solid theme-warning">Post Method</buttton>
 
+        <hr></hr>
+        <h5 className="fg-danger">Put Method</h5>
+        
+        <label htmlFor="id">ID</label>
+        <input type="text" onChange={(e)=>setId(e.target.value)} className="form-control" />
+        <label htmlFor="title">Title</label>
+        <input type="text" id="title" className="form-control" onChange={(e)=>setTitle(e.target.value)}></input>
+        <label htmlFor="body">Body</label>
+        <input type="text" id="body" className="form-control" onChange={e=>setBody(e.target.value)}/>
+        <label htmlFor="userId">UserId</label>
+        <input type="text" id="userId" className="form-control" onChange={e=>setUserId(e.target.value)}/>
+        <button onClick={()=>putMethod()} className="btn-subtle theme-success" >Put Method</button>
+       
         </>
     )
 
