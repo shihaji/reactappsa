@@ -20,20 +20,27 @@ export const ApiDemo=()=>{
         
     }
 
-    const postMethod=()=>{
+    const postMethod= async ()=>{
 
-     axios.post('https://jsonplaceholder.typicode.com/posts',{
+    try{
+
+     let response=   await axios.post('https://jsonplaceholder.typicode.com/posts',{
      title: title,
      body: body,
      userId: userId,
      },
-       {
+     {
     headers: {
     'Content-type': 'application/json; charset=UTF-8',
      },
      }
-    ).then(response => console.log(response.data))
-    .catch(error=>console.error(error))
+    )
+
+    console.log(response.data)
+
+    }catch(error){
+      console.error(error)
+    }
 
     }
 
