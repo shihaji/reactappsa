@@ -1,10 +1,15 @@
 
 import { Outlet,Navigate } from "react-router-dom"
 
+import { useAuth } from "./authContext"
+
 export const ProtectedRoute=()=>{
 
-    let status=localStorage.getItem("flag")
 
-    return status=="true"?<Outlet/>:<Navigate to="" replace/>
+    const{isAuthenticated}=useAuth()
+
+    //let status=localStorage.getItem("flag")
+
+    return isAuthenticated?<Outlet/>:<Navigate to="" replace/>
 
 }
