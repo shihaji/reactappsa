@@ -1,4 +1,5 @@
 import { useState } from "react"
+import axios from "axios";
 
 export const ApiDemo=()=>{
 
@@ -6,9 +7,9 @@ export const ApiDemo=()=>{
 
     const getMethod=()=>{ 
 
-     fetch(`https://jsonplaceholder.typicode.com/posts/${id}`) // promise
-    .then(response =>  response.json())
-    .then(json => console.log(json))
+    axios.get(`https://jsonplaceholder.typicode.com/posts/${id}`)
+    .then(response=>console.log(response.data))
+    .catch(error=>console.error(error))
         
     }
 
