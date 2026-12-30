@@ -10,6 +10,7 @@ import { EmployeeList } from './EmployeeList'
 import { Update } from './Update'
 import { ProtectedRoute } from './ProtectedRoute'
 import { Logout } from './Logout'
+import { AuthProvider } from './authContext'
 
 function App() {
 
@@ -18,6 +19,8 @@ function App() {
   return (
     <>
     <Header/>
+
+    <AuthProvider>
     <Router>
       <Routes>
         <Route path="" element={<Login/>}/>
@@ -35,7 +38,7 @@ function App() {
         <Route path="*" element={<Navigate to="/"/>}/>
       </Routes>
     </Router>
-
+</AuthProvider>
     
    
     </>
