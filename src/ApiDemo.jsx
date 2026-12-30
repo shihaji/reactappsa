@@ -18,24 +18,22 @@ export const ApiDemo=()=>{
         console.error(error)
       }
         
-    
     }
 
     const postMethod=()=>{
 
-        fetch('https://jsonplaceholder.typicode.com/posts', {
-  method: 'POST',
-  body: JSON.stringify({
-    title: title,
-    body: body,
-    userId: userId,
-  }),
-  headers: {
+     axios.post('https://jsonplaceholder.typicode.com/posts',{
+     title: title,
+     body: body,
+     userId: userId,
+     },
+       {
+    headers: {
     'Content-type': 'application/json; charset=UTF-8',
-  },
-})
-  .then(response => response.json())
-  .then(json => console.log(json))
+     },
+     }
+    ).then(response => console.log(response.data))
+    .catch(error=>console.error(error))
 
     }
 
