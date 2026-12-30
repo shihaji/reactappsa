@@ -5,12 +5,16 @@ export const ApiDemo=()=>{
 
     const[id,setId]=useState("");
 
-    const getMethod=()=>{ 
+    const getMethod=async ()=>{ 
 
-    axios.get(`https://jsonplaceholder.typicode.com/posts/${id}`)
-    .then(response=>console.log(response.data))
-    .catch(error=>console.error(error))
+     try{
+       let response= await axios.get(`https://jsonplaceholder.typicode.com/posts/${id}`)
+       console.log(response.data)
+      }catch(error){
+        console.error(error)
+      }
         
+    
     }
 
     return(
