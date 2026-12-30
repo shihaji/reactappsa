@@ -3,10 +3,13 @@ import { useState } from "react"
 import { userList } from "./utils/userUtil";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
+import { useAuth } from "./authContext";
 
 export const Login=()=>{
 
     const [message,setMessage]=useState("");
+
+    const {login}=useAuth()
 
     const{register,handleSubmit,formState:{errors,isValid}}=useForm({mode:"onChange"})
 
@@ -17,7 +20,8 @@ export const Login=()=>{
     let us=userList.find(u=>u.name==name && u.password==password)
 
       if(us){
-            localStorage.setItem("flag","true")
+           // localStorage.setItem("flag","true")
+           login();
            navigate("home") 
         }else{
             setMessage("Invalid name or password")
