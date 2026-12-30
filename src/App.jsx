@@ -11,6 +11,7 @@ import { Update } from './Update'
 import { ProtectedRoute } from './ProtectedRoute'
 import { Logout } from './Logout'
 import { AuthProvider } from './authContext'
+import { ApiDemo } from './ApiDemo'
 
 function App() {
 
@@ -32,6 +33,7 @@ function App() {
          <Route path="empList" element={<EmployeeList/>}/>
          <Route path="update" element={<Update/>}/>
          <Route path="delete/:id" element={<Delete/>} />
+         <Route path="apiDemo" element={<ApiDemo/>}/>
          <Route path="logout" element={<Logout/>}/>
         </Route>
         </Route>

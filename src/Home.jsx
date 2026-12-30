@@ -11,6 +11,7 @@ export const Home=()=>{
          <Link to="delete" className="ms-4">Delete</Link>
          <Link to="empList" className="ms-4">Employee List</Link>
          <Link to="update" className="ms-4">Update Employee</Link>
+         <Link to="apiDemo" className="ms-4">Api Demo</Link>
          <Link to="logout" className="ms-4">Logout</Link>
      
          <Outlet/>
