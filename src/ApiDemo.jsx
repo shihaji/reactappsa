@@ -71,6 +71,42 @@ export const ApiDemo=()=>{
 
     }
 
+    const deleteMethod= async ()=>{
+
+    
+      try{
+
+      let response=await axios.delete(`https://jsonplaceholder.typicode.com/posts/${id}`)
+  
+      console.log(response.data)
+
+      }catch(error){
+        console.error(error)
+      }
+    }
+
+    const patchMethod= async ()=>{
+
+     try{
+    let response=await axios.patch(`https://jsonplaceholder.typicode.com/posts/${id}`,
+    {
+        title: title, 
+    },
+    {
+        headers: {
+    'Content-type': 'application/json; charset=UTF-8',
+  },
+    }
+  )
+
+      console.log(response.data)
+      
+     }catch(error){
+        console.error(error)
+     }
+
+    }
+
     return(
         <>
         <h4 className="fg-primary">Http Methods</h4>
@@ -92,7 +128,7 @@ export const ApiDemo=()=>{
         <label htmlFor="userId">UserId</label>
         <input type="text" id="userId" className="form-control" onChange={e=>setUserId(e.target.value)}/>
         
-        <buttton onClick={()=>postMethod()} className="btn-solid theme-warning">Post Method</buttton>
+        <button onClick={()=>postMethod()} className="btn-solid theme-warning">Post Method</button>
 
         <hr></hr>
         <h5 className="fg-danger">Put Method</h5>
@@ -107,6 +143,21 @@ export const ApiDemo=()=>{
         <input type="text" id="userId" className="form-control" onChange={e=>setUserId(e.target.value)}/>
         <button onClick={()=>putMethod()} className="btn-subtle theme-success" >Put Method</button>
        
+       <hr></hr>
+        <h5 className="fg-danger">Delete Method</h5>
+        <label htmlFor="id">ID</label>
+        <input type="text" onChange={(e)=>setId(e.target.value)} className="form-control" />
+        <button onClick={()=>deleteMethod()} className="btn-text theme-danger">Delete Method</button>
+
+        <hr></hr>
+        <h5 className="fg-danger">Patch Method</h5>
+        <label htmlFor="id">ID</label>
+        <input type="text" onChange={(e)=>setId(e.target.value)} className="form-control" />
+        
+        <label htmlFor="title">Title</label>
+        <input type="text" id="title" className="form-control" onChange={(e)=>setTitle(e.target.value)}></input>
+        <button onClick={()=>patchMethod()} className="btn-solid theme-info">Patch Method</button>
+
         </>
     )
 
