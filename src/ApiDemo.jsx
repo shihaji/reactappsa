@@ -9,7 +9,6 @@ export const ApiDemo=()=>{
     const[userId,setUserId]=useState("")
 
     
-
     const getMethod=async ()=>{ 
 
      try{
