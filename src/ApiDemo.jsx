@@ -4,6 +4,11 @@ import axios from "axios";
 export const ApiDemo=()=>{
 
     const[id,setId]=useState("");
+    const[title,setTitle]=useState("")
+    const[body,setBody]=useState("")
+    const[userId,setUserId]=useState("")
+
+    
 
     const getMethod=async ()=>{ 
 
@@ -17,6 +22,24 @@ export const ApiDemo=()=>{
     
     }
 
+    const postMethod=()=>{
+
+        fetch('https://jsonplaceholder.typicode.com/posts', {
+  method: 'POST',
+  body: JSON.stringify({
+    title: title,
+    body: body,
+    userId: userId,
+  }),
+  headers: {
+    'Content-type': 'application/json; charset=UTF-8',
+  },
+})
+  .then(response => response.json())
+  .then(json => console.log(json))
+
+    }
+
     return(
         <>
         <h4 className="fg-primary">Http Methods</h4>
@@ -26,6 +49,19 @@ export const ApiDemo=()=>{
         <label htmlFor="id">ID</label>
         <input type="text" onChange={(e)=>setId(e.target.value)} className="form-control" />
         <button onClick={()=>getMethod()} className="btn-solid theme-info">Get Data</button>
+      
+        <hr></hr>
+
+        <h5 className="fg-danger">Post Method</h5>
+        
+        <label htmlFor="title">Title</label>
+        <input type="text" id="title" className="form-control" onChange={(e)=>setTitle(e.target.value)}></input>
+        <label htmlFor="body">Body</label>
+        <input type="text" id="body" className="form-control" onChange={e=>setBody(e.target.value)}/>
+        <label htmlFor="userId">UserId</label>
+        <input type="text" id="userId" className="form-control" onChange={e=>setUserId(e.target.value)}/>
+        <buttton onClick={()=>postMethod()} className="btn-solid theme-warning">Post Method</buttton>
+
         </>
     )
 
