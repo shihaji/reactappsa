@@ -1,7 +1,30 @@
 import { Link } from "react-router-dom"
-import { employeeList } from "./utils/employeeUtil"
+import { useEffect, useState } from "react"
+
+import axios from "axios"
 
 export const EmployeeList=()=>{
+
+    const [employees,setEmployees]=useState([])
+
+    useEffect(()=>{
+
+        const getAll=async ()=>{
+
+            try{
+            let response=await axios.get("http://localhost:3000/allEmp");
+        
+            setEmployees(response.data.employees)
+
+            }catch(error){
+              console.log(error)
+            }
+        }
+
+        getAll()
+
+    },[])
+
 
     return(
         <>
@@ -13,7 +36,7 @@ export const EmployeeList=()=>{
                 <th>SALARY</th>
             </tr>
 
-            {employeeList.map(e=>(
+            {employees.map(e=>(
                 <tr key={e.id}>
                     <td>{e.id}</td>
                     <td>{e.name}</td>

@@ -1,7 +1,6 @@
 
 import { useState } from "react"
 import { Employee } from "./model/employee";
-import { employeeList } from "./utils/employeeUtil";
 import {useForm} from "react-hook-form";
 import axios from "axios";
 
@@ -22,11 +21,11 @@ export const Register=()=>{
 
             let response=await axios.post("http://localhost:3000/register",e);
 
-            
+            setMessage("Employee Registered...")
+
 
         }catch(error){
             setErMsg("Id already exists!!") 
-            setMessage("Employee Registered...")
 
         }
 
