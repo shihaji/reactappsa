@@ -4,6 +4,7 @@ import { userList } from "./utils/userUtil";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { useAuth } from "./authContext";
+import { User } from "./model/user";
 
 export const Login=()=>{
 
@@ -15,8 +16,22 @@ export const Login=()=>{
 
     const navigate=useNavigate();
 
-    const authUser=(data)=>{
-    const {name,password}=data;
+    const authUser=async(data)=>{
+   
+        const {name,password}=data;
+
+    try{
+
+    let response=await axios.post("http://localhost:3000/login",
+        new User(name,password));
+    console.log(response.data)
+
+    }catch(error){
+ 
+    console.log(error)    
+
+    }
+
     let us=userList.find(u=>u.name==name && u.password==password)
 
       if(us){
