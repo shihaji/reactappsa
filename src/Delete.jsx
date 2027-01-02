@@ -13,24 +13,22 @@ export const Delete=()=>{
        const delEmp= async ()=>{
 
         try{
-
-            if(id>=0){
+            
             let response=await axios.delete(`http://localhost:3000/delete/${id}`);
 
-            navigate("/home/empList");
-
-            }
         }catch(error){
               
           console.log(error)
 
         }
         
-       }
+    }
+    
 
        delEmp();
+       navigate("/home/empList");
 
-    },[id])
+    },[])
 
 
     return(
