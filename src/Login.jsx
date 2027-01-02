@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { useAuth } from "./authContext";
 import { User } from "./model/user";
+import axios from "axios";
 
 export const Login=()=>{
 
@@ -25,22 +26,18 @@ export const Login=()=>{
     let response=await axios.post("http://localhost:3000/login",
         new User(name,password));
     console.log(response.data)
+     login();
+     navigate("home") 
 
     }catch(error){
  
-    console.log(error)    
+    console.log(error)   
+    setMessage("Invalid name or password")
+
 
     }
 
-    let us=userList.find(u=>u.name==name && u.password==password)
-
-      if(us){
-           // localStorage.setItem("flag","true")
-           login();
-           navigate("home") 
-        }else{
-            setMessage("Invalid name or password")
-        }
+    
 
     }
 
