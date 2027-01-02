@@ -15,20 +15,13 @@ export const Update=()=>{
 
         const findEmp=async ()=>{
 
-            await axios.get("")
+           let response= await axios.get(`http://localhost:3000/findEmp/${id}`)
 
-
+           setName(response.data.name);
+           setSalary(response.data.salary)
         }
 
-        
-
-
-       let em= employeeList.find(e=>e.id==id)
-       
-       setName(em?.name);
-       setSalary(em?.salary)
-
-
+        findEmp()
     },[id])
 
     const updateEmployee=async ()=>{
@@ -37,7 +30,7 @@ export const Update=()=>{
 
         try{
 
-           let response= await axios.put("http://localhost:3000/update")
+           let response= await axios.put("http://localhost:3000/update",e)
 
            console.log(response.data)
            setMsg("Employee updated....")
@@ -48,10 +41,6 @@ export const Update=()=>{
             console.log(error)
 
         }
-
-
-
-
 
         let i=employeeList.findIndex(e=>e.id==id);
        
@@ -67,7 +56,7 @@ export const Update=()=>{
         <label htmlFor="id">ID</label>
         <input type="text" id="id" className="form-control" onChange={e=>setId(e.target.value)}></input>
 
-        {name && (<> 
+        {id && (<> 
 
         <label htmlFor="name">NAME</label>
         <input type="text" id="name" value={name} className="form-control" onChange={e=>setName(e.target.value)}/>
