@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { employeeList } from "./utils/employeeUtil";
 import { Employee } from "./model/employee";
+import axios from "axios";
 
 export const Update=()=>{
 
@@ -12,6 +13,15 @@ export const Update=()=>{
 
     useEffect(()=>{
 
+        const findEmp=async ()=>{
+
+            await axios.get("")
+
+
+        }
+
+        
+
 
        let em= employeeList.find(e=>e.id==id)
        
@@ -21,9 +31,27 @@ export const Update=()=>{
 
     },[id])
 
-    const updateEmployee=()=>{
+    const updateEmployee=async ()=>{
 
         let e=new Employee(id,name,salary);
+
+        try{
+
+           let response= await axios.put("http://localhost:3000/update")
+
+           console.log(response.data)
+           setMsg("Employee updated....")
+
+
+        }catch(error){
+    
+            console.log(error)
+
+        }
+
+
+
+
 
         let i=employeeList.findIndex(e=>e.id==id);
        

@@ -2,16 +2,27 @@
 import { useRef } from "react"
 import { employeeList } from "./utils/employeeUtil";
 import { useState } from "react";
+import axios from "axios";
+
 export const Search=()=>{
 
     const inputRef=useRef(null);
 
     const[emp,setEmp]=useState({});
 
-    const searchEmp=()=>{
+    const searchEmp=async ()=>{
         let id=(inputRef.current.value)
 
-       setEmp(employeeList.find(e=>e.id==id))  
+        try{
+
+            const response=await axios.get(`http://localhost:3000/findEmp/${id}`);
+       
+            setEmp(response.data)  
+
+        }catch(error){
+            console.log(error)
+        }
+
     }
 
     return(
