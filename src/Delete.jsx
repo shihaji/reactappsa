@@ -1,6 +1,7 @@
 import { useParams,useNavigate } from "react-router-dom"
 import { useEffect } from "react"
 import { employeeList } from "./utils/employeeUtil";
+import axios from "axios";
 
 export const Delete=()=>{
 
@@ -9,18 +10,27 @@ export const Delete=()=>{
 
     useEffect(()=>{
 
-        let i=employeeList.findIndex(e=>e.id==id)
+       const delEmp= async ()=>{
 
-        if(i>=0){
-            employeeList.splice(i,1);
+        try{
+
+            if(id>=0){
+            let response=await axios.delete(`http://localhost:3000/delete/${id}`);
+
+            navigate("/home/empList");
+
+            }
+        }catch(error){
+              
+          console.log(error)
+
         }
+        
+       }
 
-        if(id){
-            navigate("/home/empList")
-        }
+       delEmp();
 
-
-    },[])
+    },[id])
 
 
     return(
